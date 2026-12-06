@@ -82,7 +82,7 @@ nav .links{display:flex;gap:18px;flex-wrap:wrap}nav .links a{text-decoration:non
 <div><span class="tag">Coming soon on Steam</span>
 <h2>Oathbound</h2>
 <p>My current commercial project, built in Unity under the Autobugs name. Describe the game here in two sentences: the genre, the hook, and the system you’re proudest of engineering.</p>
-<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><span class="btn dark" aria-disabled="true">Steam page in review</span><a class="btn" href="#play-oathbound">Watch trailer</a></div></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><span class="btn dark" aria-disabled="true">Steam page in review</span><a class="btn" href="#play-oathbound-proto">Play the first prototype</a></div></div>
 </div></section>
 
 <style>
@@ -101,7 +101,7 @@ nav .links{display:flex;gap:18px;flex-wrap:wrap}nav .links a{text-decoration:non
 <h2>Games</h2>
 <p class="lede">Click a game to play it in your browser. Solo projects and 48-hour game jam entries, built in Unity and C#.</p>
 <div class="grid" id="gameGrid"></div>
-<p class="note">Pitches marked “add” are placeholders. GIFs go in <code>media/</code>, WebGL builds in <code>games/&lt;name&gt;/</code>.</p>
+<p class="note">Prototypes and jam games, so expect rough edges. Each one opens with its controls beside it.</p>
 </div></section>
 
 <style>
@@ -151,8 +151,8 @@ footer{background:#0e0f13;color:#6f6a60;font-size:14px;padding:20px max(5vw,16px
 .player{position:fixed;inset:0;z-index:50;background:rgba(8,8,10,.94);display:none;flex-direction:column;padding:16px max(3vw,12px)}
 .player.on{display:flex}.player .bar{display:flex;align-items:center;gap:12px;color:#ece6d8;margin-bottom:12px;flex-wrap:wrap}
 .player .bar h3{margin-right:auto}.player .bar .btn{border-color:#ece6d8;color:#ece6d8}
-.player .stage{flex:1;border-radius:12px;overflow:hidden;background:#000;display:grid;place-items:center;color:#a39d90;text-align:center;padding:0}
-.player iframe{width:100%;height:100%;border:0}
+.player .stage{position:relative;flex:1;border-radius:12px;overflow:hidden;background:#000;display:grid;place-items:center;color:#a39d90;text-align:center;padding:0}
+.player iframe{width:100%;height:100%;border:0}.player iframe.fixed{position:absolute;left:50%;top:50%;transform-origin:0 0}
 .player .empty{padding:24px;max-width:52ch}
 .player .main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:14px;min-height:0}
 .player .side{color:#cfc8b9;font-size:14px;overflow:auto}.player .side h4{margin:0 0 8px;color:#ece6d8;font-family:Archivo}
@@ -170,13 +170,24 @@ footer{background:#0e0f13;color:#6f6a60;font-size:14px;padding:20px max(5vw,16px
 /* ---- Edit your games here. gif: path to a GIF/WebP in /media. webgl: path to the Unity WebGL build's index.html (or null). ---- */
 const GAMES=[
  {slug:'oathbound',title:'Oathbound',tags:['Unity','C#','Steam'],blurb:'Coming soon on Steam.',gif:'media/oathbound.gif',webgl:null},
- {slug:'survivor',title:'Survivor (working title)',status:'Prototype',tags:['Action','Unity','Boss fight'],blurb:'Action-adventure prototype: fight, level up, unlock weapons and reach the Chained Knight boss.',gif:'media/survivor.gif',
+ {slug:'oathbound-proto',title:'Oathbound: first prototype',status:'Prototype',tags:['Autobattler','Unity'],blurb:'The first playable version of Oathbound. Buy units, kit them out with items and watch them fight.',gif:'media/oathbound-proto.gif',
+  webgl:'games/Oathbound%20Initial%20Prototype/index.html',size:[1920,1120],
+  controls:[['Left-click drag','Move units'],['Click item, then unit','Equip an item'],['Click in shop','Buy a unit'],['Right-click','Show what a unit or item does']],
+  note:'Units use their special when the blue mana bar fills. Known bug: units sometimes vanish between stages.'},
+ {slug:'survivor',title:'Survivor (working title)',status:'Prototype',tags:['Action','Unity','Boss fight'],blurb:'Action-adventure prototype: fight, level up, unlock weapons and reach the Chained Knight boss.',gif:'media/survivor.gif',size:[960,540],
   versions:[{label:'v0.4 (new features)',path:'games/Survivor%20v0.4.0/index.html'},{label:'v0.3.5 (more complete)',path:'games/Survivor%20v0.3.5/index.html'}],
   controls:[['WASD','Move'],['Left / right click','Attack 1 / attack 2'],['I','Inventory and spend levels'],['U','Start boss fight (at the Chained Knight)'],['P','Pause'],['O','Fullscreen'],['F','Cheat: every weapon'],['V','Cheat: get XP']],
   note:'Not balanced yet, so feel free to use the cheats.'},
- {slug:'robots',title:'Robots Incorporated',tags:['Puzzle','Unity'],blurb:'A puzzle game about destroying happy robots.',gif:'media/robots.gif',webgl:null},
- {slug:'shovel',title:'Shovel Quest',tags:['Adventure','Unity'],blurb:'An adventure game. Add a one-line pitch.',gif:'media/shovel.gif',webgl:null},
- {slug:'clickclaw',title:'ClickClaw',tags:['Game jam','Unity'],blurb:'Game jam entry. Add the jam, the theme and what you built.',gif:'media/clickclaw.gif',webgl:null,code:'https://github.com/LukaMaker/ClickClawJam'}
+ {slug:'robots',title:'Robots Incorporated',status:'Game jam',tags:['GMTK 2023: Roles Reversed','48 hours','Puzzle'],blurb:'Build a course out of objects so a line of auto-running robots can escape the factory. They only move right and jump when blocked.',gif:'media/robots.gif',
+  webgl:'games/Robots%20Incorporated/index.html',size:[1920,1120],
+  controls:[['Click objects','Place them in the level'],['Play (top right)','Start the robots'],['Robot button','Spawn a fresh robot'],['Refresh','Reset the level']]},
+ {slug:'balancing',title:'Balancing Buildings',status:'Game jam',tags:['GMTK 2024: Built to Scale','48 hours','Physics'],blurb:'Physics stacking game: pull random items off a conveyor and balance them on the scales.',gif:'media/balancing.gif',
+  webgl:'games/Balancing%20Buildings/index.html',size:[960,540],
+  controls:[['Click conveyor','Pick an item'],['Click green zone','Place it above the scales'],['Right-click','Cancel']],
+  note:'If it ever freezes, press pause twice.'},
+ {slug:'incremental',title:'Incremental TD',status:'Prototype',tags:['Tower defence','Incremental','Unity'],blurb:'Incremental tower-defence prototype.',gif:'media/incremental.gif',
+  webgl:'games/Incremental%20TD/index.html',size:[960,600],
+  controls:[['R','Reset save data']]}
 ];
 const PROJECTS=[
  {id:'ev',title:'Quantum-safe EV charging testbed',meta:'Monash industry studio · 6-person team · Feb–Nov 2026',words:'quantum ev charging raspberry pi testbed cryptography iso 15118 network orchestrator studio client',pts:['Helped design and deploy a 7-node Raspberry Pi network simulating EVs, chargers, a charging operator, an orchestrator and a redundancy node.','Wrote most of the network orchestrator: automated start/stop of every node and central monitoring of traffic between them.','Implemented the ISO 15118 protocol so simulated EVs and chargers could talk to each other.','Tested the platform against quantum-safe cryptography standards and generated CycloneDX cryptographic bills of materials.']},
@@ -193,21 +204,26 @@ document.getElementById('projList').innerHTML=PROJECTS.map(p=>`<div class="proj"
 
 /* ---- WebGL player overlay, opened by #play-<slug> ---- */
 const player=document.getElementById('player'),stage=document.getElementById('stage'),pTitle=document.getElementById('pTitle'),side=document.getElementById('side'),vers=document.getElementById('vers');
-const frame=(src,t)=>`<iframe src="${esc(src)}" title="${esc(t)}" allow="fullscreen; autoplay; gamepad"></iframe>`;
+let cur=null;
+const frame=(src,t,sz)=>sz?`<iframe class="fixed" width="${sz[0]}" height="${sz[1]}" style="width:${sz[0]}px;height:${sz[1]}px" src="${esc(src)}" title="${esc(t)}" allow="fullscreen; autoplay; gamepad"></iframe>`:`<iframe src="${esc(src)}" title="${esc(t)}" allow="fullscreen; autoplay; gamepad"></iframe>`;
+/* Games built at a fixed resolution render at that size and are scaled to fit, so their UI never breaks. */
+const fit=()=>{const f=stage.querySelector('iframe.fixed');if(!f||!cur||!cur.size)return;const[w,h]=cur.size,k=Math.min(stage.clientWidth/w,stage.clientHeight/h);f.style.transform=`scale(${k}) translate(-50%,-50%)`;};
+const stageRO=new ResizeObserver(fit);stageRO.observe(stage);
 function route(){
  const m=location.hash.match(/^#play-([\w-]+)$/),g=m&&GAMES.find(x=>x.slug===m[1]);
+ cur=g||null;
  if(!g){player.classList.remove('on');stage.innerHTML='';vers.innerHTML='';document.body.style.overflow='';return;}
  pTitle.textContent=g.title;
  side.hidden=!g.controls;side.innerHTML=g.controls?`<h4>Controls</h4><dl>${g.controls.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>${g.note?`<p>${esc(g.note)}</p>`:''}<p>Click the game first so it picks up your keys.</p>`:'';
  vers.innerHTML=g.versions?g.versions.map((v,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${esc(v.label)}</button>`).join(''):'';
- stage.innerHTML=g.versions?frame(g.versions[0].path,g.title):g.webgl?frame(g.webgl,g.title)
+ stage.innerHTML=g.versions?frame(g.versions[0].path,g.title,g.size):g.webgl?frame(g.webgl,g.title,g.size)
   :(g.slug==='oathbound'?`<div class="empty"><p><b>Oathbound</b>'s Steam page is in review. The trailer will go here.</p></div>`
   :`<div class="empty"><p><b>${esc(g.title)}</b> is playable on itch.io for now.</p><p><a class="btn hot" href="https://lukamaker.itch.io/">Play on itch.io</a>${g.code?` <a class="btn" style="border-color:#ece6d8;color:#ece6d8" href="${esc(g.code)}">Source code</a>`:''}</p></div>`);
- player.classList.add('on');document.body.style.overflow='hidden';document.getElementById('close').focus();
+ player.classList.add('on');document.body.style.overflow='hidden';requestAnimationFrame(fit);document.getElementById('close').focus();
 }
 addEventListener('hashchange',route);route();
-vers.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=GAMES.find(x=>location.hash==='#play-'+x.slug);if(!g)return;vers.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));stage.innerHTML=frame(g.versions[+b.dataset.i].path,g.title);});
-document.getElementById('fs').onclick=()=>{const f=stage.querySelector('iframe')||stage;f.requestFullscreen?.().catch(()=>{});};
+vers.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=GAMES.find(x=>location.hash==='#play-'+x.slug);if(!g)return;vers.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));stage.innerHTML=frame(g.versions[+b.dataset.i].path,g.title,g.size);fit();});
+document.getElementById('fs').onclick=()=>{stage.requestFullscreen?.().catch(()=>{});};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&player.classList.contains('on'))location.hash='games';});
 
 
