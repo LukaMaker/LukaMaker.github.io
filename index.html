@@ -91,7 +91,7 @@ nav .links{display:flex;gap:18px;flex-wrap:wrap}nav .links a{text-decoration:non
 .card{display:block;text-decoration:none;border-radius:14px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);transition:transform .2s}
 .card:hover{transform:translateY(-4px)}.card:hover .thumb::after{opacity:1}
 .thumb{position:relative;aspect-ratio:16/10;background:linear-gradient(135deg,#2a1a17,#0e0f13);display:grid;place-items:center;color:#ff6a3d;font-family:Archivo;font-weight:800;font-size:28px}
-.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb img,.thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .thumb::after{content:"▶ Play";position:absolute;inset:auto 12px 12px auto;background:var(--ember);color:#160a05;border-radius:999px;padding:4px 14px;font:600 14px "IBM Plex Sans";opacity:0;transition:opacity .2s}
 .card .body{padding:16px 18px 20px}.card p{margin:6px 0 10px;color:var(--mute);font-size:15px}
 .pills{display:flex;gap:6px;flex-wrap:wrap}.pills .st{background:var(--ember);border-color:var(--ember);color:#160a05;font-weight:600}.pills span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--mute)}
@@ -171,23 +171,23 @@ footer{background:#0e0f13;color:#6f6a60;font-size:14px;padding:20px max(5vw,16px
 /* ---- Edit your games here. gif: path to a GIF/WebP in /media. webgl: path to the Unity WebGL build's index.html (or null). ---- */
 const GAMES=[
  {slug:'oathbound',title:'Oathbound',tags:['Unity','C#','Steam'],blurb:'Coming soon on Steam.',gif:'media/oathbound.gif',webgl:null},
- {slug:'oathbound-proto',title:'Oathbound: first prototype',status:'Prototype',tags:['Autobattler','Unity'],blurb:'The first playable version of Oathbound. Buy units, kit them out with items and watch them fight.',gif:'media/oathbound-proto.jpg',
+ {slug:'oathbound-proto',title:'Oathbound: first prototype',status:'Prototype',tags:['Autobattler','Unity'],blurb:'The first playable version of Oathbound. Buy units, kit them out with items and watch them fight.',gif:'media/oathbound-proto.jpg',clip:'media/oathbound-proto.mp4',
   webgl:'games/Oathbound%20Initial%20Prototype/index.html',size:[1920,1120],
   controls:[['Left-click drag','Move units'],['Click item, then unit','Equip an item'],['Click in shop','Buy a unit'],['Right-click','Show what a unit or item does']],
   note:'How to play: click the cart icon at the bottom left of the map to open the shop, buy units, go back to the map, then click the first skull to fight. Units use their special when the blue mana bar fills. Known bug: units sometimes vanish between stages.'},
- {slug:'survivor',title:'Survivor (working title)',status:'Prototype',tags:['Action','Unity','Boss fight'],blurb:'Action-adventure prototype: fight, level up, unlock weapons and reach the Chained Knight boss.',gif:'media/survivor.jpg',size:[960,540],
+ {slug:'survivor',title:'Survivor (working title)',status:'Prototype',tags:['Action','Unity','Boss fight'],blurb:'Action-adventure prototype: fight, level up, unlock weapons and reach the Chained Knight boss.',gif:'media/survivor.jpg',clip:'media/survivor.mp4',size:[960,540],
   versions:[{label:'v0.4 (new features)',path:'games/Survivor%20v0.4.0/index.html'},{label:'v0.3.5 (more complete)',path:'games/Survivor%20v0.3.5/index.html'}],
   controls:[['WASD','Move'],['Left / right click','Attack 1 / attack 2'],['I','Inventory and spend levels'],['U','Start boss fight (at the Chained Knight)'],['P','Pause'],['O','Fullscreen'],['F','Cheat: every weapon'],['V','Cheat: get XP']],
   note:'Enemies are in the next area: walk to the top of the camp and press E on the red arrow to travel there, and there are more in the area above that. Not balanced yet, so feel free to use the cheats.'},
- {slug:'robots',title:'Robots Incorporated',status:'Game jam',tags:['GMTK 2023: Roles Reversed','48 hours','Puzzle'],blurb:'Build a course out of objects so a line of auto-running robots can escape the factory. They only move right and jump when blocked.',gif:'media/robots.jpg',
+ {slug:'robots',title:'Robots Incorporated',status:'Game jam',tags:['GMTK 2023: Roles Reversed','48 hours','Puzzle'],blurb:'Build a course out of objects so a line of auto-running robots can escape the factory. They only move right and jump when blocked.',gif:'media/robots.jpg',clip:'media/robots.mp4',
   webgl:'games/Robots%20Incorporated/index.html',size:[1920,1120],
   controls:[['Click an object','Pick it up (it follows the mouse)'],['Click again when green','Drop it'],['Play (top right)','Start the robots'],['Robot button','Spawn a fresh robot'],['Refresh','Reset the level']],
   note:'Level 1 hint: one block about a quarter of the way in at mid-height, and another in the middle of the screen. Built for 1080p and scaled to fit here.'},
- {slug:'balancing',title:'Balancing Buildings',status:'Game jam',tags:['GMTK 2024: Built to Scale','48 hours','Physics'],blurb:'Physics stacking game: pull random items off a conveyor and balance them on the scales.',gif:'media/balancing.gif',
+ {slug:'balancing',title:'Balancing Buildings',status:'Game jam',tags:['GMTK 2024: Built to Scale','48 hours','Physics'],blurb:'Physics stacking game: pull random items off a conveyor and balance them on the scales.',gif:'media/balancing.jpg',clip:'media/balancing.mp4',
   webgl:'games/Balancing%20Buildings/index.html',size:[960,540],
   controls:[['Click conveyor','Pick an item'],['Click green zone','Place it above the scales'],['Right-click','Cancel']],
   note:'If it ever freezes, press pause twice.'},
- {slug:'incremental',title:'Incremental TD',status:'Prototype',tags:['Tower defence','Incremental','Unity'],blurb:'Incremental tower-defence prototype.',gif:'media/incremental.jpg',
+ {slug:'incremental',title:'Incremental TD',status:'Prototype',tags:['Tower defence','Incremental','Unity'],blurb:'Incremental tower-defence prototype.',gif:'media/incremental.jpg',clip:'media/incremental.mp4',
   webgl:'games/Incremental%20TD/index.html',size:[960,600],
   controls:[['R','Reset save data']],
   note:'How to play: buy the square tower on the upgrades screen, open Base, place your towers on the board, then press Start in the bottom right.'}
@@ -202,7 +202,12 @@ const LINKS={gh:'https://github.com/LukaMaker',itch:'https://lukamaker.itch.io/'
 for(const k in LINKS){const a=document.getElementById(k);if(a&&LINKS[k]!=='#')a.href=LINKS[k];}
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('gameGrid').innerHTML=GAMES.filter(g=>g.slug!=='oathbound').map(g=>`<a class="card" href="#play-${esc(g.slug)}"><div class="thumb"><span>${esc(g.title)}</span><img src="${esc(g.gif)}" alt="" loading="lazy" onerror="this.remove()"></div><div class="body"><h3>${esc(g.title)}</h3><p>${esc(g.blurb)}</p><div class="pills">${g.status?`<span class="st">${esc(g.status)}</span>`:''}${g.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div></a>`).join('');
+document.getElementById('gameGrid').innerHTML=GAMES.filter(g=>g.slug!=='oathbound').map(g=>`<a class="card" href="#play-${esc(g.slug)}"><div class="thumb"><span>${esc(g.title)}</span>${g.clip?`<video src="${esc(g.clip)}" poster="${esc(g.gif)}" muted loop playsinline preload="metadata" aria-hidden="true"></video>`:`<img src="${esc(g.gif)}" alt="" loading="lazy" onerror="this.remove()">`}</div><div class="body"><h3>${esc(g.title)}</h3><p>${esc(g.blurb)}</p><div class="pills">${g.status?`<span class="st">${esc(g.status)}</span>`:''}${g.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div></a>`).join('');
+/* card clips play only while visible, and not at all with reduced motion */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+ const cardIO=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting)v.play().catch(()=>{});else v.pause();}),{threshold:.3});
+ document.querySelectorAll('.thumb video').forEach(v=>cardIO.observe(v));
+}
 document.getElementById('projList').innerHTML=PROJECTS.map(p=>`<div class="proj" id="p-${p.id}"><div><h3>${esc(p.title)}</h3><div class="meta">${esc(p.meta)}</div>${p.code?`<a class="meta" href="${esc(p.code)}">View on GitHub</a>`:''}</div><ul>${p.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 
 /* ---- Oathbound clips: play in turn, click to pick one ---- */
