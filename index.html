@@ -72,16 +72,17 @@ nav .links{display:flex;gap:18px;flex-wrap:wrap}nav .links a{text-decoration:non
 .feat{background:var(--ember);color:#160a05}
 .feat .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .feat .shot{aspect-ratio:16/9;border-radius:14px;background:#160a05 center/cover;display:grid;place-items:center;color:#ff6a3d;font-family:Archivo;font-weight:800;font-size:clamp(28px,5vw,56px);overflow:hidden}
-.feat .shot img{width:100%;height:100%;object-fit:cover}
+.feat .shot img,.feat .shot video{width:100%;height:100%;object-fit:cover;display:block}
+.clips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.clips button{min-height:36px;border-radius:999px;border:1.5px solid #160a05;background:none;color:#160a05;padding:0 12px;font:600 14px 'IBM Plex Sans';cursor:pointer}.clips button[aria-pressed=true]{background:#160a05;color:var(--ember)}
 .feat .tag{display:inline-block;background:#160a05;color:var(--ember);border-radius:999px;padding:4px 12px;font-weight:600;font-size:14px;margin-bottom:12px}
 .feat p{max-width:52ch}.feat .btn{border-color:#160a05}.feat .btn.dark{background:#160a05;color:var(--ember)}
 @media(max-width:760px){.feat .wrap{grid-template-columns:1fr}}
 </style>
 <section class="band feat" id="featured"><div class="wrap">
-<div class="shot"><img src="media/oathbound.gif" alt="Oathbound gameplay" onerror="this.remove()"><span>OATHBOUND</span></div>
+<div><div class="shot"><video id="ov" muted playsinline autoplay preload="auto" src="media/1a_boss_fight_bolt_of_the_king.mp4" aria-label="Oathbound gameplay clip"></video></div><div class="clips" id="clips"></div></div>
 <div><span class="tag">Coming soon on Steam</span>
 <h2>Oathbound</h2>
-<p>My current commercial project, built in Unity under the Autobugs name. Describe the game here in two sentences: the genre, the hook, and the system you’re proudest of engineering.</p>
+<p>A roguelike autobattler and my first commercial game, built in Unity under my studio name, Autobugs. Recruit units, stack items on them, choose your road through each run and take on the bosses at the end.</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><span class="btn dark" aria-disabled="true">Steam page in review</span><a class="btn" href="#play-oathbound-proto">Play the first prototype</a></div></div>
 </div></section>
 
@@ -170,24 +171,26 @@ footer{background:#0e0f13;color:#6f6a60;font-size:14px;padding:20px max(5vw,16px
 /* ---- Edit your games here. gif: path to a GIF/WebP in /media. webgl: path to the Unity WebGL build's index.html (or null). ---- */
 const GAMES=[
  {slug:'oathbound',title:'Oathbound',tags:['Unity','C#','Steam'],blurb:'Coming soon on Steam.',gif:'media/oathbound.gif',webgl:null},
- {slug:'oathbound-proto',title:'Oathbound: first prototype',status:'Prototype',tags:['Autobattler','Unity'],blurb:'The first playable version of Oathbound. Buy units, kit them out with items and watch them fight.',gif:'media/oathbound-proto.gif',
+ {slug:'oathbound-proto',title:'Oathbound: first prototype',status:'Prototype',tags:['Autobattler','Unity'],blurb:'The first playable version of Oathbound. Buy units, kit them out with items and watch them fight.',gif:'media/oathbound-proto.jpg',
   webgl:'games/Oathbound%20Initial%20Prototype/index.html',size:[1920,1120],
   controls:[['Left-click drag','Move units'],['Click item, then unit','Equip an item'],['Click in shop','Buy a unit'],['Right-click','Show what a unit or item does']],
-  note:'Units use their special when the blue mana bar fills. Known bug: units sometimes vanish between stages.'},
- {slug:'survivor',title:'Survivor (working title)',status:'Prototype',tags:['Action','Unity','Boss fight'],blurb:'Action-adventure prototype: fight, level up, unlock weapons and reach the Chained Knight boss.',gif:'media/survivor.gif',size:[960,540],
+  note:'How to play: click the cart icon at the bottom left of the map to open the shop, buy units, go back to the map, then click the first skull to fight. Units use their special when the blue mana bar fills. Known bug: units sometimes vanish between stages.'},
+ {slug:'survivor',title:'Survivor (working title)',status:'Prototype',tags:['Action','Unity','Boss fight'],blurb:'Action-adventure prototype: fight, level up, unlock weapons and reach the Chained Knight boss.',gif:'media/survivor.jpg',size:[960,540],
   versions:[{label:'v0.4 (new features)',path:'games/Survivor%20v0.4.0/index.html'},{label:'v0.3.5 (more complete)',path:'games/Survivor%20v0.3.5/index.html'}],
   controls:[['WASD','Move'],['Left / right click','Attack 1 / attack 2'],['I','Inventory and spend levels'],['U','Start boss fight (at the Chained Knight)'],['P','Pause'],['O','Fullscreen'],['F','Cheat: every weapon'],['V','Cheat: get XP']],
-  note:'Not balanced yet, so feel free to use the cheats.'},
- {slug:'robots',title:'Robots Incorporated',status:'Game jam',tags:['GMTK 2023: Roles Reversed','48 hours','Puzzle'],blurb:'Build a course out of objects so a line of auto-running robots can escape the factory. They only move right and jump when blocked.',gif:'media/robots.gif',
+  note:'Enemies are in the next area: walk to the top of the camp and press E on the red arrow to travel there, and there are more in the area above that. Not balanced yet, so feel free to use the cheats.'},
+ {slug:'robots',title:'Robots Incorporated',status:'Game jam',tags:['GMTK 2023: Roles Reversed','48 hours','Puzzle'],blurb:'Build a course out of objects so a line of auto-running robots can escape the factory. They only move right and jump when blocked.',gif:'media/robots.jpg',
   webgl:'games/Robots%20Incorporated/index.html',size:[1920,1120],
-  controls:[['Click objects','Place them in the level'],['Play (top right)','Start the robots'],['Robot button','Spawn a fresh robot'],['Refresh','Reset the level']]},
+  controls:[['Click an object','Pick it up (it follows the mouse)'],['Click again when green','Drop it'],['Play (top right)','Start the robots'],['Robot button','Spawn a fresh robot'],['Refresh','Reset the level']],
+  note:'Level 1 hint: one block about a quarter of the way in at mid-height, and another in the middle of the screen. Built for 1080p and scaled to fit here.'},
  {slug:'balancing',title:'Balancing Buildings',status:'Game jam',tags:['GMTK 2024: Built to Scale','48 hours','Physics'],blurb:'Physics stacking game: pull random items off a conveyor and balance them on the scales.',gif:'media/balancing.gif',
   webgl:'games/Balancing%20Buildings/index.html',size:[960,540],
   controls:[['Click conveyor','Pick an item'],['Click green zone','Place it above the scales'],['Right-click','Cancel']],
   note:'If it ever freezes, press pause twice.'},
- {slug:'incremental',title:'Incremental TD',status:'Prototype',tags:['Tower defence','Incremental','Unity'],blurb:'Incremental tower-defence prototype.',gif:'media/incremental.gif',
+ {slug:'incremental',title:'Incremental TD',status:'Prototype',tags:['Tower defence','Incremental','Unity'],blurb:'Incremental tower-defence prototype.',gif:'media/incremental.jpg',
   webgl:'games/Incremental%20TD/index.html',size:[960,600],
-  controls:[['R','Reset save data']]}
+  controls:[['R','Reset save data']],
+  note:'How to play: buy the square tower on the upgrades screen, open Base, place your towers on the board, then press Start in the bottom right.'}
 ];
 const PROJECTS=[
  {id:'ev',title:'Quantum-safe EV charging testbed',meta:'Monash industry studio · 6-person team · Feb–Nov 2026',words:'quantum ev charging raspberry pi testbed cryptography iso 15118 network orchestrator studio client',pts:['Helped design and deploy a 7-node Raspberry Pi network simulating EVs, chargers, a charging operator, an orchestrator and a redundancy node.','Wrote most of the network orchestrator: automated start/stop of every node and central monitoring of traffic between them.','Implemented the ISO 15118 protocol so simulated EVs and chargers could talk to each other.','Tested the platform against quantum-safe cryptography standards and generated CycloneDX cryptographic bills of materials.']},
@@ -201,6 +204,15 @@ for(const k in LINKS){const a=document.getElementById(k);if(a&&LINKS[k]!=='#')a.
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('gameGrid').innerHTML=GAMES.filter(g=>g.slug!=='oathbound').map(g=>`<a class="card" href="#play-${esc(g.slug)}"><div class="thumb"><span>${esc(g.title)}</span><img src="${esc(g.gif)}" alt="" loading="lazy" onerror="this.remove()"></div><div class="body"><h3>${esc(g.title)}</h3><p>${esc(g.blurb)}</p><div class="pills">${g.status?`<span class="st">${esc(g.status)}</span>`:''}${g.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div></a>`).join('');
 document.getElementById('projList').innerHTML=PROJECTS.map(p=>`<div class="proj" id="p-${p.id}"><div><h3>${esc(p.title)}</h3><div class="meta">${esc(p.meta)}</div>${p.code?`<a class="meta" href="${esc(p.code)}">View on GitHub</a>`:''}</div><ul>${p.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+
+/* ---- Oathbound clips: play in turn, click to pick one ---- */
+const CLIPS=[['Boss fight','1a_boss_fight_bolt_of_the_king'],['Recruit shop','2_recruit_shop'],['Stack items','3_stack_items'],['Choose your road','4_choose_your_road'],['Bonfire rest','5_bonfire_rest']];
+const ov=document.getElementById('ov'),clipsEl=document.getElementById('clips');let ci=0;
+clipsEl.innerHTML=CLIPS.map((c,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${c[0]}</button>`).join('');
+const setClip=i=>{ci=i;ov.src=`media/${CLIPS[i][1]}.mp4`;ov.play().catch(()=>{});clipsEl.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));};
+ov.addEventListener('ended',()=>setClip((ci+1)%CLIPS.length));
+clipsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setClip(+b.dataset.i);});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){ov.removeAttribute('autoplay');ov.pause();ov.controls=true;}
 
 /* ---- WebGL player overlay, opened by #play-<slug> ---- */
 const player=document.getElementById('player'),stage=document.getElementById('stage'),pTitle=document.getElementById('pTitle'),side=document.getElementById('side'),vers=document.getElementById('vers');
