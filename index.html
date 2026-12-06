@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luka Boskovic</title>
+<meta name="description" content="Luka Boskovic: software engineer and Unity game developer. Playable games, engineering projects and resume.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, a little dark-fantasy, still a hiring page
+   IDEA: a game's title screen and level select
+   PICTURE: a lone knight on a cliff under a big moon, embers drifting
+   COLOUR/TYPE: night ink, bone white, ember orange; Archivo 800 + IBM Plex Sans
+   LAYOUT: title screen hero, featured Steam game band, card grid, project list, contact */
+:root{color-scheme:light dark;--bg:light-dark(#f4f0e8,#0e0f13);--bg2:light-dark(#e9e3d6,#16181e);--ink:light-dark(#17161a,#ece6d8);--mute:light-dark(#5b5750,#a39d90);--ember:#ff6a3d;--line:light-dark(#d6cfbf,#262931)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:20px}
+a{color:inherit}.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);font-weight:600;text-decoration:none;background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+.btn.hot{background:var(--ember);border-color:var(--ember);color:#160a05}
+:focus-visible{outline:3px solid var(--ember);outline-offset:3px}
+html{scroll-behavior:smooth;scroll-padding-top:72px}.lede{color:var(--mute);max-width:62ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+nav .logo{font-family:Archivo;font-weight:800;font-size:20px;text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:18px;flex-wrap:wrap}nav .links a{text-decoration:none;color:var(--mute);font-weight:500}nav .links a:hover{color:var(--ink)}
+</style>
+<nav><div class="wrap"><a class="logo" href="#top">Luka Boskovic</a>
+<div class="links"><a href="#games">Games</a><a href="#projects">Engineering</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
+
+<style>
+.hero{position:relative;background:#0e0f13;color:#ece6d8;overflow:hidden;min-height:min(88vh,760px);display:grid;align-items:end}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;width:100%;padding:clamp(40px,7vw,96px) max(5vw,16px)}
+.hero h1{font-size:clamp(44px,8vw,96px);letter-spacing:-.02em}
+.hero p{font-size:clamp(17px,2vw,20px);color:#cfc8b9;max-width:36ch;margin:14px 0 24px}
+.hero .btn{border-color:#ece6d8}
+.ember{animation:rise linear infinite}@keyframes rise{from{transform:translateY(0);opacity:0}15%{opacity:1}to{transform:translateY(-420px);opacity:0}}
+@media(max-width:600px){.hero{min-height:auto}.hero .wrap{padding-top:220px}}
+</style>
+<header class="hero" id="top">
+<svg class="scene" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><radialGradient id="moon" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f6e7c8"/><stop offset=".6" stop-color="#e8c896"/><stop offset="1" stop-color="#e8c896" stop-opacity="0"/></radialGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e0f13"/><stop offset="1" stop-color="#2a1a17"/></linearGradient></defs>
+<rect width="1440" height="800" fill="url(#sky)"/>
+<circle cx="1080" cy="260" r="260" fill="url(#moon)" opacity=".35"/><circle cx="1080" cy="260" r="150" fill="#efd9b0"/>
+<path d="M0 560 L180 470 L320 520 L470 430 L640 500 L820 410 L1000 480 L1180 420 L1440 500 V800 H0Z" fill="#1d1a1f"/>
+<path d="M0 640 L240 580 L420 620 L600 560 L760 600 L900 540 L1440 620 V800 H0Z" fill="#141317"/>
+<path d="M820 800 L900 560 Q1000 520 1080 540 L1200 600 L1260 800Z" fill="#0b0b0e"/>
+<g fill="#0b0b0e" transform="translate(1030 420)"><path d="M18 120 L22 60 Q26 40 44 38 Q62 40 66 60 L70 120Z"/><circle cx="44" cy="26" r="14"/><path d="M30 20 L44 4 L58 20Z"/><path d="M66 50 L118 -40 L122 -38 L72 58Z"/><path d="M20 60 Q-6 80 0 128 L18 120Z"/></g>
+<g fill="#ff6a3d">
+<circle class="ember" cx="1060" cy="700" r="3" style="animation-duration:7s"/><circle class="ember" cx="1120" cy="720" r="2" style="animation-duration:9s;animation-delay:2s"/><circle class="ember" cx="980" cy="740" r="2.5" style="animation-duration:8s;animation-delay:4s"/><circle class="ember" cx="1180" cy="690" r="2" style="animation-duration:10s;animation-delay:1s"/><circle class="ember" cx="1010" cy="760" r="3" style="animation-duration:11s;animation-delay:5s"/></g>
+</svg>
+<div class="wrap">
+<h1>Luka Boskovic</h1>
+<p>Software engineer and Unity game developer. Monash Software Engineering (Honours), class of 2026.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn hot" href="#games">Play my games</a><a class="btn" href="resume.pdf">Resume (PDF)</a></div>
+</div>
+</header>
+
+<style>
+.feat{background:var(--ember);color:#160a05}
+.feat .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.feat .shot{aspect-ratio:16/9;border-radius:14px;background:#160a05 center/cover;display:grid;place-items:center;color:#ff6a3d;font-family:Archivo;font-weight:800;font-size:clamp(28px,5vw,56px);overflow:hidden}
+.feat .shot img{width:100%;height:100%;object-fit:cover}
+.feat .tag{display:inline-block;background:#160a05;color:var(--ember);border-radius:999px;padding:4px 12px;font-weight:600;font-size:14px;margin-bottom:12px}
+.feat p{max-width:52ch}.feat .btn{border-color:#160a05}.feat .btn.dark{background:#160a05;color:var(--ember)}
+@media(max-width:760px){.feat .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band feat" id="featured"><div class="wrap">
+<div class="shot"><img src="media/oathbound.gif" alt="Oathbound gameplay" onerror="this.remove()"><span>OATHBOUND</span></div>
+<div><span class="tag">Coming soon on Steam</span>
+<h2>Oathbound</h2>
+<p>My current commercial project, built in Unity under the Autobugs name. Describe the game here in two sentences: the genre, the hook, and the system you’re proudest of engineering.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><span class="btn dark" aria-disabled="true">Steam page in review</span><a class="btn" href="#play-oathbound">Watch trailer</a></div></div>
+</div></section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px;margin-top:28px}
+.card{display:block;text-decoration:none;border-radius:14px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);transition:transform .2s}
+.card:hover{transform:translateY(-4px)}.card:hover .thumb::after{opacity:1}
+.thumb{position:relative;aspect-ratio:16/10;background:linear-gradient(135deg,#2a1a17,#0e0f13);display:grid;place-items:center;color:#ff6a3d;font-family:Archivo;font-weight:800;font-size:28px}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb::after{content:"▶ Play";position:absolute;inset:auto 12px 12px auto;background:var(--ember);color:#160a05;border-radius:999px;padding:4px 14px;font:600 14px "IBM Plex Sans";opacity:0;transition:opacity .2s}
+.card .body{padding:16px 18px 20px}.card p{margin:6px 0 10px;color:var(--mute);font-size:15px}
+.pills{display:flex;gap:6px;flex-wrap:wrap}.pills span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+@media(hover:none){.thumb::after{opacity:1}}
+</style>
+<section class="band" id="games"><div class="wrap">
+<h2>Games</h2>
+<p class="lede">Click a game to play it in your browser. Solo projects and 48-hour game jam entries, built in Unity and C#.</p>
+<div class="grid" id="gameGrid"></div>
+<p class="note">Pitches marked “add” are placeholders. GIFs go in <code>media/</code>, WebGL builds in <code>games/&lt;name&gt;/</code>.</p>
+</div></section>
+
+<style>
+#projects{background:var(--bg2)}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 40px;padding:28px 0;border-top:1px solid var(--line)}
+.proj:first-of-type{margin-top:24px}.proj .meta{color:var(--mute);font-size:14px;margin-top:6px}
+.proj ul{margin:0;padding-left:18px}.proj li{margin-bottom:6px}
+.proj.hit{background:color-mix(in srgb,var(--ember) 12%,transparent);border-radius:10px;padding-inline:14px}
+@media(max-width:700px){.proj{grid-template-columns:1fr}}
+</style>
+<section class="band" id="projects"><div class="wrap">
+<h2>Engineering</h2>
+<p class="lede">Beyond games: systems, backend and hardware work from university and personal projects.</p>
+<div id="projList"></div>
+</div></section>
+
+<style>
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px;margin-top:24px}
+.skills h3{font-size:16px;color:var(--ember);margin-bottom:8px}.skills p{margin:0}
+</style>
+<section class="band" id="skills"><div class="wrap">
+<h2>Skills</h2>
+<div class="skills">
+<div><h3>Languages</h3><p>C#, Python, Java, C, SQL, TypeScript</p></div>
+<div><h3>Game development</h3><p>Unity, gameplay systems, enemy AI, inventory and spawning, boss logic, WebGL builds</p></div>
+<div><h3>Backend and systems</h3><p>Flask, REST APIs, async processing, Linux, Git, Raspberry Pi networking</p></div>
+<div><h3>Data and AI</h3><p>MongoDB, SQLite, MDPs, minimax with alpha-beta pruning, linear regression, Whisper</p></div>
+</div></div></section>
+
+<style>
+#contact{background:#0e0f13;color:#ece6d8}#contact .lede{color:#a39d90}
+.contact{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}#contact .btn{border-color:#ece6d8}
+footer{background:#0e0f13;color:#6f6a60;font-size:14px;padding:20px max(5vw,16px);border-top:1px solid #262931}
+</style>
+<section class="band" id="contact"><div class="wrap">
+<h2>Let’s talk</h2>
+<p class="lede">Looking for graduate software engineering and game development roles. Email is the fastest way to reach me: lbskvc@gmail.com</p>
+<div class="contact">
+<a class="btn hot" href="mailto:lbskvc@gmail.com">Email me</a>
+<a class="btn" href="https://www.linkedin.com/in/luka-boskovic-a8b564239/">LinkedIn</a>
+<a class="btn" href="https://github.com/LukaMaker" id="gh">GitHub</a><a class="btn" href="https://lukamaker.itch.io/" id="itch">itch.io</a>
+<a class="btn" href="resume.pdf" id="resume">Resume (PDF)</a>
+</div></div></section>
+<footer><div class="wrap">© 2026 Luka Boskovic</div></footer>
+
+<style>
+.player{position:fixed;inset:0;z-index:50;background:rgba(8,8,10,.94);display:none;flex-direction:column;padding:16px max(3vw,12px)}
+.player.on{display:flex}.player .bar{display:flex;align-items:center;gap:12px;color:#ece6d8;margin-bottom:12px;flex-wrap:wrap}
+.player .bar h3{margin-right:auto}.player .bar .btn{border-color:#ece6d8;color:#ece6d8}
+.player .stage{flex:1;border-radius:12px;overflow:hidden;background:#000;display:grid;place-items:center;color:#a39d90;text-align:center;padding:0}
+.player iframe{width:100%;height:100%;border:0}
+.player .empty{padding:24px;max-width:52ch}.player code{color:#ff6a3d}
+</style>
+<div class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="pTitle">
+<div class="bar"><h3 id="pTitle">Game</h3><button class="btn" id="fs" type="button">Fullscreen</button><a class="btn" href="#games" id="close">Close ✕</a></div>
+<div class="stage" id="stage"></div>
+</div>
+
+<script>
+{
+/* ---- Edit your games here. gif: path to a GIF/WebP in /media. webgl: path to the Unity WebGL build's index.html (or null). ---- */
+const GAMES=[
+ {slug:'oathbound',title:'Oathbound',tags:['Unity','C#','Steam'],blurb:'Coming soon on Steam.',gif:'media/oathbound.gif',webgl:null},
+ {slug:'survivor',title:'Survivor (working title)',tags:['Adventure','Unity'],blurb:'Adventure game in progress. Add a one-line pitch and the system you built.',gif:'media/survivor.gif',webgl:null},
+ {slug:'robots',title:'Robots Incorporated',tags:['Puzzle','Unity'],blurb:'A puzzle game about destroying happy robots.',gif:'media/robots.gif',webgl:null},
+ {slug:'shovel',title:'Shovel Quest',tags:['Adventure','Unity'],blurb:'An adventure game. Add a one-line pitch.',gif:'media/shovel.gif',webgl:null},
+ {slug:'clickclaw',title:'ClickClaw',tags:['Game jam','Unity'],blurb:'Game jam entry. Add the jam, the theme and what you built.',gif:'media/clickclaw.gif',webgl:null,code:'https://github.com/LukaMaker/ClickClawJam'}
+];
+const PROJECTS=[
+ {id:'ev',title:'Quantum-safe EV charging testbed',meta:'Monash industry studio · 6-person team · Feb–Nov 2026',words:'quantum ev charging raspberry pi testbed cryptography iso 15118 network orchestrator studio client',pts:['Helped design and deploy a 7-node Raspberry Pi network simulating EVs, chargers, a charging operator, an orchestrator and a redundancy node.','Wrote most of the network orchestrator: automated start/stop of every node and central monitoring of traffic between them.','Implemented the ISO 15118 protocol so simulated EVs and chargers could talk to each other.','Tested the platform against quantum-safe cryptography standards and generated CycloneDX cryptographic bills of materials.']},
+ {id:'qualai',title:'QualAI: qualitative research platform',meta:'Python, Flask, MongoDB, TypeScript · 11-person team',words:'qualai flask mongodb whisper transcript research backend typescript',pts:['Built backend services to ingest, validate and asynchronously process interview transcripts.','Built a video-to-audio pipeline with MoviePy and Whisper transcription.','Built drag-and-drop and folder upload flows on the frontend.']},
+ {id:'bot',title:'Discord code-generation bot',meta:'Python, discord.py, OpenAI API',words:'discord bot openai llm code generation python',pts:['Discord bot that generates, stores, runs and inspects Python scripts through chat commands.','Runs scripts locally in a subprocess and returns their output to the channel.']},
+ {id:'logic',title:'Logic-gate computer and calculator',meta:'Logisim',words:'logic gate computer calculator logisim cpu circuits hardware',code:'https://github.com/LukaMaker/calculator',pts:['Arithmetic circuits (add, subtract, multiply, divide) built only from logic gates.','A byte-addressable programmable machine with its own instruction encoding that supports loops and halting.']}
+];
+const LINKS={gh:'https://github.com/LukaMaker',itch:'https://lukamaker.itch.io/'}; // add steam:'…' once the page is live
+for(const k in LINKS){const a=document.getElementById(k);if(a&&LINKS[k]!=='#')a.href=LINKS[k];}
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('gameGrid').innerHTML=GAMES.filter(g=>g.slug!=='oathbound').map(g=>`<a class="card" href="#play-${esc(g.slug)}"><div class="thumb"><span>${esc(g.title)}</span><img src="${esc(g.gif)}" alt="" loading="lazy" onerror="this.remove()"></div><div class="body"><h3>${esc(g.title)}</h3><p>${esc(g.blurb)}</p><div class="pills">${g.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div></a>`).join('');
+document.getElementById('projList').innerHTML=PROJECTS.map(p=>`<div class="proj" id="p-${p.id}"><div><h3>${esc(p.title)}</h3><div class="meta">${esc(p.meta)}</div>${p.code?`<a class="meta" href="${esc(p.code)}">View on GitHub</a>`:''}</div><ul>${p.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+
+/* ---- WebGL player overlay, opened by #play-<slug> ---- */
+const player=document.getElementById('player'),stage=document.getElementById('stage'),pTitle=document.getElementById('pTitle');
+function route(){
+ const m=location.hash.match(/^#play-([\w-]+)$/),g=m&&GAMES.find(x=>x.slug===m[1]);
+ if(!g){player.classList.remove('on');stage.innerHTML='';document.body.style.overflow='';return;}
+ pTitle.textContent=g.title;
+ stage.innerHTML=g.webgl?`<iframe src="${esc(g.webgl)}" title="${esc(g.title)}" allow="fullscreen; autoplay; gamepad"></iframe>`
+  :(g.slug==='oathbound'?`<div class="empty"><p><b>Oathbound</b>'s Steam page is in review. The trailer will go here.</p></div>`
+  :`<div class="empty"><p><b>${esc(g.title)}</b> is playable on itch.io for now.</p><p><a class="btn hot" href="https://lukamaker.itch.io/">Play on itch.io</a>${g.code?` <a class="btn" style="border-color:#ece6d8;color:#ece6d8" href="${esc(g.code)}">Source code</a>`:''}</p></div>`);
+ player.classList.add('on');document.body.style.overflow='hidden';document.getElementById('close').focus();
+}
+addEventListener('hashchange',route);route();
+document.getElementById('fs').onclick=()=>{const f=stage.querySelector('iframe')||stage;f.requestFullscreen?.().catch(()=>{});};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&player.classList.contains('on'))location.hash='games';});
+
+
+}
+</script>
+</body>
+</html>
